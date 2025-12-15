@@ -1,0 +1,41 @@
+/* 1. The Red Search Bar Container */
+.search-bar-container {
+    /* background-color: #ff6b6b; Salmon Red Color */
+    border-color: #6c757d;
+    /* background: linear-gradient(90deg, #ff6b6b, #ee5253); Use this line if you prefer a gradient */
+}
+
+/* 2. Styling the Inputs inside the Red Bar */
+.form-control:focus, .form-select:focus {
+    box-shadow: none; /* Remove blue glow */
+    background-color: #fff;
+}
+
+.input-group-text {
+    color: #6c757d; /* Icon color */
+}
+
+/* Fix for Select Dropdown Arrow & Focus */
+.custom-select {
+    cursor: pointer;
+}
+
+/* 3. Flight Card Styling */
+.flight-card {
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.flight-card:hover {
+    transform: translateY(-2px); /* Slight lift effect */
+    box-shadow: 0 .5rem 1rem rgba(0,0,0,.15)!important;
+}
+
+/* 4. Sidebar Header Line */
+.card-header {
+    border-bottom: 1px solid rgba(0,0,0,.05);
+}
+
+/* 5. Dotted Line fix for Route Visual */
+.border-top {
+    border-top: 2px dashed #dee2e6 !important;
+}

@@ -1,0 +1,70 @@
+<div class="container mt-5">
+  <div class="row justify-content-center">
+    <div class="col-md-6 col-lg-5">
+      
+      <div class="card shadow-lg border-0 rounded-lg">
+        <div class="card-header bg-success text-white text-center py-4">
+          <h3 class="mb-0"><i class="fas fa-user-plus"></i> Create Account</h3>
+        </div>
+        
+        <div class="card-body p-5">
+          
+          <div *ngIf="errorMessage" class="alert alert-danger alert-dismissible fade show" role="alert">
+            <i class="fas fa-exclamation-circle"></i> {{ errorMessage }}
+            <button type="button" class="btn-close" (click)="errorMessage = ''"></button>
+          </div>
+
+          <form (ngSubmit)="onSubmit()" #registerForm="ngForm">
+            
+            <div class="form-floating mb-3">
+              <input type="text" class="form-control" id="name" placeholder="Username" 
+                     [(ngModel)]="user.name" name="name" required>
+              <label for="name"><i class="fas fa-id-badge me-1"></i> Username</label>
+            </div>
+
+            <div class="form-floating mb-3">
+              <input type="text" class="form-control" id="fullname" placeholder="Full Name" 
+                     [(ngModel)]="user.fullname" name="fullname" required>
+              <label for="fullname"><i class="fas fa-user me-1"></i> Full Name</label>
+            </div>
+
+            <div class="form-floating mb-3">
+              <input type="email" class="form-control" id="email" placeholder="name@example.com" 
+                     [(ngModel)]="user.email" name="email" required email>
+              <label for="email"><i class="fas fa-envelope me-1"></i> Email Address</label>
+            </div>
+
+            <div class="form-floating mb-3">
+              <input type="password" class="form-control" id="password" placeholder="Password" 
+                     [(ngModel)]="user.password" name="password" required minlength="6">
+              <label for="password"><i class="fas fa-lock me-1"></i> Password</label>
+            </div>
+
+            <div class="form-floating mb-4">
+              <select class="form-select" id="role" [(ngModel)]="user.role" name="role">
+                <option value="ROLE_USER">User</option>
+                <option value="ROLE_ADMIN">Admin</option>
+              </select>
+              <label for="role"><i class="fas fa-user-tag me-1"></i> Select Role</label>
+            </div>
+
+            <div class="d-grid gap-2">
+              <button type="submit" class="btn btn-success btn-lg" [disabled]="registerForm.invalid || isLoading">
+                <span *ngIf="isLoading" class="spinner-border spinner-border-sm me-2"></span>
+                <span *ngIf="!isLoading">Register</span>
+              </button>
+            </div>
+
+          </form>
+        </div>
+        
+        <div class="card-footer text-center py-3">
+          <div class="small">
+            <a routerLink="/login" class="text-decoration-none">Have an account? Go to Login</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
